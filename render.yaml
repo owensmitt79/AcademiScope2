@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: academiscope-web
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        fromDatabase:
+          name: academiscope-db
+          property: host
+      - key: DB_USER
+        fromDatabase:
+          name: academiscope-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: academiscope-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: academiscope-db
+          property: database
+
+databases:
+  - name: academiscope-db
+    databaseName: academiscope
+    user: academiscope_user
